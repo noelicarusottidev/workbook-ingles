@@ -70,6 +70,13 @@ select{flex:1 1 200px;max-width:100%}
 .key{flex-basis:100%;font-style:normal;font-weight:700;color:var(--ok);font-size:15px;padding-left:40px}
 .key:empty{display:none}
 .bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.bank.tap{position:sticky;top:0;z-index:2;background:var(--card);padding:10px 0;margin:0 0 4px;border-bottom:1px dashed var(--line)}
+.w{min-height:42px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--field);color:var(--ink);font:600 16px 'DM Sans',sans-serif}
+.w.used{opacity:.3;text-decoration:line-through}
+.slot{min-width:7.5em;min-height:44px;padding:0 12px;border-radius:12px;border:2px dashed var(--line);background:var(--field);color:var(--ink);font:700 17px 'DM Sans',sans-serif;vertical-align:middle}
+.slot.on{border:2px solid var(--teal);box-shadow:0 0 0 3px light-dark(#CDEFF2,#1d5866)}
+.slot.full{border-style:solid;border-color:var(--ink)}
+.ok .slot{border-color:var(--ok)} .bad .slot{border-color:var(--bad)}
 .bank span{border:2px solid var(--ink);border-radius:10px;padding:3px 12px;font:600 16px 'DM Sans',sans-serif}
 .chips{display:inline-flex;gap:6px;vertical-align:middle}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
@@ -90,9 +97,9 @@ details p{margin:4px 0;font-style:italic;color:var(--muted)}
 .audio{margin-top:14px;padding:12px 16px;border-radius:14px;background:light-dark(#FCE9E1,#3A2A2A);font-weight:700}
 </style>
 
-<section class="ex" data-ex="eh"><header class="exh"><span class="num">1</span><div><h2>Hotel words</h2></div></header><p class="instr">Words from Class 1. Complete each sentence with a word from the box.</p><p class="example"><span>Example</span>The <b>receptionist</b> gave me my room number.</p>
-<div class="bank"><span>key card</span><span>tip</span><span>front desk</span><span>complaint</span><span>shift</span><span>guest</span><span>fully booked</span><span>amenities</span><span>housekeeping</span><span>check-out</span></div>
-<ol><li class="it"><span class="n">1</span><p>Sorry, we have no free rooms tonight. We&#x27;re <input id="eh-0" data-key="fully booked" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 1">.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">2</span><p>I lost my <input id="eh-1" data-key="key card" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 2"> and now I can&#x27;t open my room!</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">3</span><p>Please leave your keys at the <input id="eh-2" data-key="front desk" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 3"> when you go out.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">4</span><p>My room is dirty. Can you call <input id="eh-3" data-key="housekeeping" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 4">, please?</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">5</span><p>The waiter was really nice, so we left a big <input id="eh-4" data-key="tip" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 5">.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">6</span><p>I work the night <input id="eh-5" data-key="shift" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 6">, from 10 p.m. to 6 a.m.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">7</span><p>The hotel has great <input id="eh-6" data-key="amenities" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 7">: a pool, a gym and a spa.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">8</span><p>The <input id="eh-7" data-key="guest" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 8"> in room 12 wants more towels.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">9</span><p>The food was cold, so the guest made a <input id="eh-8" data-key="complaint" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 9">.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">10</span><p><input id="eh-9" data-key="check-out|checkout|check out" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word 10"> is at 11 a.m., so please leave your room before that.</p><b class="mk"></b><em class="key"></em></li></ol><div class="bar"><button type="button" class="check" data-ex="eh">Check</button><button type="button" class="show" data-ex="eh" hidden>Show answers</button><span class="score" id="score-eh" aria-live="polite"></span></div></section>
+<section class="ex" data-ex="eh"><header class="exh"><span class="num">1</span><div><h2>Hotel words</h2></div></header><p class="instr">Words from Class 1. Tap a word and it goes into the gap. Tap a gap to empty it.</p><p class="example"><span>Example</span>The <b>receptionist</b> gave me my room number.</p>
+<div class="bank tap" id="ehbank"><button type="button" class="w" data-w="key card">key card</button><button type="button" class="w" data-w="tip">tip</button><button type="button" class="w" data-w="front desk">front desk</button><button type="button" class="w" data-w="complaint">complaint</button><button type="button" class="w" data-w="shift">shift</button><button type="button" class="w" data-w="guest">guest</button><button type="button" class="w" data-w="fully booked">fully booked</button><button type="button" class="w" data-w="amenities">amenities</button><button type="button" class="w" data-w="housekeeping">housekeeping</button><button type="button" class="w" data-w="check-out">check-out</button></div>
+<ol><li class="it"><span class="n">1</span><p>Sorry, we have no free rooms tonight. We&#x27;re <input type="hidden" id="eh-0" data-key="fully booked"><button type="button" class="slot" data-i="0" aria-label="Gap 1"></button>.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">2</span><p>I lost my <input type="hidden" id="eh-1" data-key="key card"><button type="button" class="slot" data-i="1" aria-label="Gap 2"></button> and now I can&#x27;t open my room!</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">3</span><p>Please leave your keys at the <input type="hidden" id="eh-2" data-key="front desk"><button type="button" class="slot" data-i="2" aria-label="Gap 3"></button> when you go out.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">4</span><p>My room is dirty. Can you call <input type="hidden" id="eh-3" data-key="housekeeping"><button type="button" class="slot" data-i="3" aria-label="Gap 4"></button>, please?</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">5</span><p>The waiter was really nice, so we left a big <input type="hidden" id="eh-4" data-key="tip"><button type="button" class="slot" data-i="4" aria-label="Gap 5"></button>.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">6</span><p>I work the night <input type="hidden" id="eh-5" data-key="shift"><button type="button" class="slot" data-i="5" aria-label="Gap 6"></button>, from 10 p.m. to 6 a.m.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">7</span><p>The hotel has great <input type="hidden" id="eh-6" data-key="amenities"><button type="button" class="slot" data-i="6" aria-label="Gap 7"></button>: a pool, a gym and a spa.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">8</span><p>The <input type="hidden" id="eh-7" data-key="guest"><button type="button" class="slot" data-i="7" aria-label="Gap 8"></button> in room 12 wants more towels.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">9</span><p>The food was cold, so the guest made a <input type="hidden" id="eh-8" data-key="complaint"><button type="button" class="slot" data-i="8" aria-label="Gap 9"></button>.</p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">10</span><p><input type="hidden" id="eh-9" data-key="check-out|checkout|check out"><button type="button" class="slot" data-i="9" aria-label="Gap 10"></button> is at 11 a.m., so please leave your room before that.</p><b class="mk"></b><em class="key"></em></li></ol><div class="bar"><button type="button" class="check" data-ex="eh">Check</button><button type="button" class="show" data-ex="eh" hidden>Show answers</button><span class="score" id="score-eh" aria-live="polite"></span></div></section>
 
 <section class="ex" data-ex="e3"><header class="exh"><span class="num">2</span><div><h2>How do we ask?</h2></div></header><p class="instr">Read the answer. Then write the missing word in the question.</p><p class="example"><span>Example</span><b>Where</b> is the gym? — On the second floor.</p>
 <ol><li class="it"><span class="n">1</span><p><input class="short" id="e3-0" data-key="where" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 1"> is the bathroom? <span class="reply">— Next to the kitchen.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">2</span><p><input class="short" id="e3-1" data-key="what" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 2"> time does the pool open? <span class="reply">— At 9 a.m.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">3</span><p><input class="short" id="e3-2" data-key="how" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 3"> often do you go to the gym? <span class="reply">— Three times a week.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">4</span><p><input class="short" id="e3-3" data-key="can" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 4"> you swim? <span class="reply">— Yes, I can.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">5</span><p><input class="short" id="e3-4" data-key="did" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 5"> you go out last night? <span class="reply">— No, I didn&#x27;t.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">6</span><p><input class="short" id="e3-5" data-key="have" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 6"> you ever been to Brazil? <span class="reply">— Yes, I have.</span></p><b class="mk"></b><em class="key"></em></li><li class="it"><span class="n">7</span><p><input class="short" id="e3-6" data-key="why" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Question word 7"> do you want to work abroad? <span class="reply">— Because I want to improve my English.</span></p><b class="mk"></b><em class="key"></em></li></ol><div class="bar"><button type="button" class="check" data-ex="e3">Check</button><button type="button" class="show" data-ex="e3" hidden>Show answers</button><span class="score" id="score-e3" aria-live="polite"></span></div></section>
@@ -255,6 +262,45 @@ $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(t); $("copy").textContent = "Copied!"; setTimeout(() => $("copy").textContent = "Copy my answers", 2000); }
   catch(e) { $("manual").value = t; $("manual").hidden = false; $("manual").select(); }
 });
+// ---- tap-to-fill for exercise 1 ----
+const slots = [...document.querySelectorAll(".slot")];
+const hid = i => $("eh-" + i);
+let active = 0;
+const syncSlots = () => {
+  const used = new Set();
+  slots.forEach((b, i) => {
+    const v = hid(i).value;
+    b.textContent = v;
+    b.classList.toggle("full", !!v);
+    b.classList.toggle("on", i === active);
+    if (v) used.add(norm(v, "eh"));
+  });
+  document.querySelectorAll("#ehbank .w").forEach(w => w.classList.toggle("used", used.has(norm(w.dataset.w, "eh"))));
+};
+const firstEmpty = from => {
+  for (let k = 0; k < slots.length; k++) { const i = (from + k) % slots.length; if (!hid(i).value) return i; }
+  return -1;
+};
+const changed = i => {
+  const li = slots[i].closest(".it");
+  li.classList.remove("ok", "bad"); li.querySelector(".mk").textContent = ""; li.querySelector(".key").textContent = "";
+  save(); renderSummary();
+};
+document.getElementById("ehbank").addEventListener("click", e => {
+  const w = e.target.closest(".w"); if (!w || w.classList.contains("used")) return;
+  let i = hid(active).value ? firstEmpty(active) : active;
+  if (i < 0) i = active;
+  hid(i).value = w.dataset.w; changed(i);
+  const nxt = firstEmpty(i); active = nxt < 0 ? i : nxt;
+  syncSlots();
+});
+slots.forEach((b, i) => b.addEventListener("click", () => {
+  if (hid(i).value) { hid(i).value = ""; changed(i); }
+  active = i; syncSlots();
+}));
+active = Math.max(0, firstEmpty(0));
+syncSlots();
+
 renderSummary();
 }
 </script>
